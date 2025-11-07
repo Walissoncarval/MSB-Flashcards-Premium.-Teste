@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Produtos — MSB Flashcards</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="container header">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+        <defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#f7dfb3"/><stop offset="1" stop-color="#d4af37"/></linearGradient></defs>
+        <rect x="4" y="12" width="36" height="40" rx="4" fill="url(#g2)" opacity="0.95"/>
+        <rect x="46" y="18" width="14" height="10" rx="2" fill="#d4af37"/>
+        <circle cx="50" cy="38" r="6" fill="#f7dfb3" />
+      </svg>
+      <div>
+        <h1>MSB Flashcards</h1>
+        <div class="small">Produtos</div>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="produtos.html">Produtos</a>
+      <a href="blog.html">Blog</a>
+      <a href="area-aluno.html">Área do Aluno</a>
+      <a href="contato.html">Contato</a>
+      <a href="carrinho.html" class="cta">Carrinho <span id="cart-count" style="margin-left:8px;background:#000;padding:4px 8px;border-radius:8px;color:var(--gold)">0</span></a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2 style="color:var(--gold)">Catálogo de Flashcards</h2>
+    <p class="small">Filtre, pesquise e adicione ao carrinho os pacotes que mais se adequam ao seu concurso.</p>
+
+    <div style="margin-top:16px">
+      <input id="search" placeholder="Pesquisar produtos..." style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff" />
+    </div>
+
+    <div class="products-grid" id="products">
+      <!-- Products are injected by a small script -->
+    </div>
+  </main>
+
+  <script>
+  const PRODUCTS = [
+    {id:'p1', title:'Flashcards — Direito Constitucional', price:49.90, image:'img/produtos/constituicao.jpg'},
+    {id:'p2', title:'Flashcards — Direito Administrativo', price:59.90, image:'img/produtos/administrativo.jpg'},
+    {id:'p3', title:'Flashcards — Língua Portuguesa', price:39.90, image:'img/produtos/portugues.jpg'},
+    {id:'p4', title:'Combo: Tribunais + Fiscal', price:129.90, image:'img/produtos/combo.jpg'},
+    {id:'p5', title:'Flashcards — Matemática', price:44.90, image:'img/produtos/matematica.jpg'},
+    {id:'p6', title:'Flashcards — Raciocínio Lógico', price:34.90, image:'img/produtos/logico.jpg'}
+  ];
+
+  function renderProducts(list){
+    const container = document.getElementById('products');
+    container.innerHTML = '';
+    list.forEach(p=>{
+      const el = document.createElement('div');
+      el.className='product';
+      el.innerHTML = `
+        <img src="${p.image}" alt="${p.title}" onerror="this.src='img/produtos/placeholder.jpg'"/>
+        <h4>${p.title}</h4>
+        <div class="price">R$ ${p.price.toFixed(2)}</div>
+        <a class="add-btn" onclick='addToCart(${JSON.stringify(p)})'>Adicionar ao carrinho</a>
+      `;
+      container.appendChild(el);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    renderProducts(PRODUCTS);
+    document.getElementById('search').addEventListener('input', e=>{
+      const q = e.target.value.toLowerCase();
+      renderProducts(PRODUCTS.filter(p=>p.title.toLowerCase().includes(q)));
+    });
+  });
+  </script>
+
+  <script src="js/carrinho.js"></script>
+  <script>updateCartCount();</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Área do Aluno — MSB Flashcards</title><link rel="stylesheet" href="css/style.css" /></head>
+<body>
+  <header class="container header">
+    <a href="index.html" class="brand"><h1>MSB Flashcards</h1></a>
+    <nav class="nav"><a href="index.html">Home</a><a href="produtos.html">Produtos</a><a href="contato.html">Contato</a></nav>
+  </header>
+
+  <main class="container">
+    <h2 style="color:var(--gold)">Área do Aluno</h2>
+    <div class="card" style="max-width:440px">
+      <form onsubmit="event.preventDefault(); alert('Login demo — area do aluno (funcionalidade não implementada)');">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" required style="width:100%;padding:10px;margin:8px 0;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:#fff" />
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" required style="width:100%;padding:10px;margin:8px 0;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:#fff" />
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button class="btn primary" type="submit">Entrar</button>
+          <a class="btn" href="contato.html">Preciso de ajuda</a>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

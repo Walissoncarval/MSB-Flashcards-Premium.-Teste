@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Carrinho — MSB Flashcards</title><link rel="stylesheet" href="css/style.css" /></head>
+<body>
+  <header class="container header">
+    <a href="index.html" class="brand"><h1>MSB Flashcards</h1></a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="produtos.html">Produtos</a>
+      <a href="carrinho.html" class="cta">Carrinho <span id="cart-count" style="margin-left:8px;background:#000;padding:4px 8px;border-radius:8px;color:var(--gold)">0</span></a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2 style="color:var(--gold)">Seu Carrinho</h2>
+    <div id="cart-list" style="margin-top:14px" class="card small"></div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+      <div class="small">Total: <strong id="cart-total">R$ 0,00</strong></div>
+      <div>
+        <button onclick="clearCart()" class="add-btn">Limpar carrinho</button>
+        <button onclick="alert('Finalizar compra - função demo')" class="btn primary">Finalizar compra</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/carrinho.js"></script>
+  <script>renderCart();</script>
+</body>
+</html>

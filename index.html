@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MSB Flashcards — Resumos e Flashcards para Concursos</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="container header">
+    <a href="index.html" class="brand">
+      <!-- inline SVG logo -->
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f7dfb3"/><stop offset="1" stop-color="#d4af37"/></linearGradient></defs>
+        <rect x="4" y="12" width="36" height="40" rx="4" fill="url(#g)" opacity="0.95"/>
+        <rect x="46" y="18" width="14" height="10" rx="2" fill="#d4af37"/>
+        <circle cx="50" cy="38" r="6" fill="#f7dfb3" />
+      </svg>
+      <div>
+        <h1>MSB Flashcards</h1>
+        <div class="small">Resumos e flashcards para concursos públicos</div>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="produtos.html">Produtos</a>
+      <a href="blog.html">Blog</a>
+      <a href="area-aluno.html">Área do Aluno</a>
+      <a href="contato.html">Contato</a>
+      <a href="carrinho.html" class="cta">Carrinho <span id="cart-count" style="margin-left:8px;background:#000;padding:4px 8px;border-radius:8px;color:var(--gold)">0</span></a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h2>Resumos e Flashcards para Concursos Públicos</h2>
+        <p class="small">NÃO PERCA MAIS TEMPO ESTUDANDO CONTEÚDO DESNECESSÁRIO. Conteúdo selecionado e objetivo para revisar onde realmente importa.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="produtos.html">QUERO CONHECER</a>
+          <a class="btn" href="#beneficios">Benefícios</a>
+        </div>
+
+        <div style="margin-top:20px" id="beneficios">
+          <div class="benefits">
+            <div class="benefit card">
+              <div class="icon">⏱️</div>
+              <h3>Economia de tempo</h3>
+              <div class="small">Revisão baseada nos assuntos mais relevantes e essenciais.</div>
+            </div>
+            <div class="benefit card">
+              <div class="icon">🔎</div>
+              <h3>Profundidade Necessária</h3>
+              <div class="small">Conteúdo na profundidade necessária para acertar as questões.</div>
+            </div>
+            <div class="benefit card">
+              <div class="icon">📚</div>
+              <h3>Conteúdo Organizado</h3>
+              <div class="small">Assuntos organizados logicamente para memorização eficiente.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card hero-right">
+        <h3 style="color:var(--gold);margin-top:0">Conheça nossos materiais</h3>
+        <p class="small">Flashcards digitais e físicos — escolha o formato que você prefere e aumente suas chances de aprovação.</p>
+        <div style="margin-top:12px">
+          <a class="btn primary" href="produtos.html">Ver Produtos</a>
+        </div>
+      </aside>
+    </section>
+
+    <section>
+      <h3 style="color:var(--gold)">Depoimentos</h3>
+      <div class="testimonials">
+        <div class="testimonial card">
+          <p>“Na véspera da prova, zerei todos os cards. Fui dormir tranquilo e no dia da prova fui muito bem.”</p>
+          <div class="small"><strong>João Paulo — Agente de Tributos</strong></div>
+        </div>
+        <div class="testimonial card">
+          <p>“Consegui revisar o material diversas vezes e assimilar o conteúdo como nunca antes.”</p>
+          <div class="small"><strong>Álvaro — Analista</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3 style="color:var(--gold)">Resumo Rápido</h3>
+      <div class="card small" style="margin-top:10px">
+        <p><strong>Economia de tempo</strong>, <strong>objetividade</strong> e <strong>qualidade</strong> – tudo em um design impactante, feito para você focar no que importa.</p>
+      </div>
+    </section>
+
+    <footer class="footer container">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div>
+          <strong>MSB Flashcards</strong><div class="small">2025 • Todos os direitos reservados</div>
+        </div>
+        <div class="small">Suporte: contato@msbflashcards.com</div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/carrinho.js"></script>
+  <script>updateCartCount();</script>
+  <script src="script.js"></script>
+
+<section id="premium-area" class="container premium-area">
+  <div class="premium-header">
+    <img src="assets/logo-msb.jpg" alt="MSB" style="height:88px;">
+    <h2>Área Premium</h2>
+    <p class="lead">Acesso exclusivo para membros — exporte seus baralhos no formato Anki (.apkg).</p>
+  </div>
+
+  <div class="controls" style="justify-content:center; margin-top:12px;">
+    <button id="generate-apkg-btn" class="btn btn-gold" style="display:none;">Gerar arquivo Anki (.apkg)</button>
+    <button id="buy-btn" class="btn btn-ghost">🔒 Comprar acesso (Kiwify)</button>
+    <button id="admin-unlock-btn" class="btn btn-ghost" title="Apenas para testes">🔑 Liberar acesso (Admin)</button>
+  </div>
+
+  <div id="premium-status" class="info-box" style="text-align:center; margin-top:12px;"></div>
+
+  <div class="info-box">
+    <strong>Instruções:</strong>
+    <ol>
+      <li>Ao gerar o arquivo, você receberá um pacote .apkg compatível com Anki.</li>
+      <li>No Anki: vá em Arquivo &gt; Importar e selecione o arquivo gerado.</li>
+      <li>Se o seu baralho tem mídia, certifique-se de incluir os arquivos no pacote quando integrar no servidor.</li>
+    </ol>
+  </div>
+
+  <div class="citation">
+    🔐 <strong>“ora et labora et legere”</strong><br>
+    ✨ <em>“Reze, trabalhe e estude.”</em><br>
+    <small>— São Bento de Núrsia (480–547)</small>
+  </div>
+</section>
+
+</body>
+</html>
